@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Monitoramento - Unidade 04</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho text-center py-4">
+    <div class="container">
+      <p class="subtitulo mb-1">SENAI — Escola Eng. Octávio Marcondes Ferraz</p>
+      <h1 class="titulo-principal">CENTRAL DE MONITORAMENTO — UNIDADE 04</h1>
+      <p class="subtitulo mt-1">Sistema de Supervisão Industrial · Prensa-H5</p>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <!-- CARD PRINCIPAL -->
+        <div class="card card-industrial mb-4">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span class="card-titulo">⚙ SISTEMA HIDRÁULICO</span>
+            <span id="badge-status" class="badge badge-offline">OFFLINE</span>
+          </div>
+
+          <div class="card-body text-center py-4">
+
+            <!-- DISPLAY DIGITAL DE PRESSÃO -->
+            <div class="display-wrapper mb-4" aria-live="polite" aria-label="Valor de pressão hidráulica">
+              <p class="display-label">PRESSÃO HIDRÁULICA</p>
+              <div id="display-pressao" class="display-valor">0.0 <span class="display-unidade">BAR</span></div>
+            </div>
+
+            <!-- SPINNER DE CARREGAMENTO -->
+            <div id="spinner" class="d-none mb-3" role="status" aria-label="Carregando dados do sensor">
+              <div class="spinner-border spinner-industrial" style="width: 2.5rem; height: 2.5rem;"></div>
+              <p class="spinner-texto mt-2">SINCRONIZANDO SENSOR...</p>
+            </div>
+
+            <!-- BARRA DE PROGRESSO -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <small class="barra-label">0 BAR</small>
+                <small class="barra-label">NÍVEL DE PRESSÃO</small>
+                <small class="barra-label">100 BAR</small>
+              </div>
+              <div class="progress barra-progresso" role="progressbar" aria-label="Nível de pressão" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div id="barra-fill" class="progress-bar barra-normal" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- INFORMAÇÕES EXTRAS -->
+            <div class="row text-center mt-4 info-grid">
+              <div class="col-4">
+                <p class="info-label">EQUIPAMENTO</p>
+                <p class="info-valor">PRENSA-H5</p>
+              </div>
+              <div class="col-4">
+                <p class="info-label">UNIDADE</p>
+                <p class="info-valor">04</p>
+              </div>
+              <div class="col-4">
+                <p class="info-label">ÚLTIMA LEITURA</p>
+                <p id="ultima-leitura" class="info-valor">--:--:--</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card-footer text-center py-3">
+            <!-- BOTÃO DE AÇÃO -->
+            <button
+              id="btn-sincronizar"
+              class="btn btn-sincronizar"
+              onclick="monitorarPressao()"
+              aria-label="Sincronizar leitura do sensor de pressão"
+            >
+              ⟳ SINCRONIZAR SENSOR
+            </button>
+          </div>
+        </div>
+
+        <!-- ÁREA DE MENSAGEM DE ERRO (O DISJUNTOR) -->
+        <div
+          id="alerta-erro"
+          class="alert alert-erro d-none"
+          role="alert"
+          aria-live="assertive"
+        >
+          <strong>⚠ FALHA CRÍTICA DE COMUNICAÇÃO</strong>
+          <hr />
+          <p id="mensagem-erro" class="mb-0"></p>
+          <small class="mt-2 d-block">Verifique a conexão de rede e tente novamente.</small>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape text-center py-3">
+    <p class="mb-0">SENAI Ribeirão Preto · Rua Capitão Salomão, 1813 · (16) 3238-7100</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

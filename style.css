@@ -1,0 +1,320 @@
+/* ================================================
+   CENTRAL DE MONITORAMENTO — PRENSA-H5
+   Estética Industrial / Supervisório
+   ================================================ */
+
+/* --- IMPORTAÇÕES E VARIÁVEIS --- */
+:root {
+  --bg-principal: #1a1a1a;
+  --bg-card:      #111111;
+  --bg-header:    #0d0d0d;
+  --cor-primaria: #00e5ff;
+  --cor-alerta:   #ff3d3d;
+  --cor-normal:   #00e676;
+  --cor-texto:    #c0c0c0;
+  --cor-borda:    #2a2a2a;
+  --fonte-digital: 'Orbitron', monospace;
+  --fonte-mono:    'Share Tech Mono', monospace;
+}
+
+/* --- RESET E BASE --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--cor-texto);
+  font-family: var(--fonte-mono);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* --- CABEÇALHO --- */
+.cabecalho {
+  background-color: var(--bg-header);
+  border-bottom: 2px solid var(--cor-primaria);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+}
+
+.titulo-principal {
+  font-family: var(--fonte-digital);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 900;
+  color: var(--cor-primaria);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+  margin: 0;
+}
+
+.subtitulo {
+  font-size: 0.75rem;
+  color: #555;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* --- CARD INDUSTRIAL --- */
+.card-industrial {
+  background-color: var(--bg-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px #000,
+    0 4px 30px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.card-industrial .card-header {
+  background-color: #161616;
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 0.75rem 1.25rem;
+}
+
+.card-titulo {
+  font-family: var(--fonte-digital);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  letter-spacing: 0.05em;
+}
+
+.card-industrial .card-footer {
+  background-color: #161616;
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* --- BADGE DE STATUS --- */
+.badge-offline {
+  background-color: transparent;
+  color: var(--cor-alerta);
+  border: 1px solid var(--cor-alerta);
+  font-family: var(--fonte-digital);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.35em 0.65em;
+  border-radius: 3px;
+}
+
+.badge-online {
+  background-color: transparent;
+  color: var(--cor-normal);
+  border: 1px solid var(--cor-normal);
+  font-family: var(--fonte-digital);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.35em 0.65em;
+  border-radius: 3px;
+  animation: piscar-verde 2s infinite;
+}
+
+@keyframes piscar-verde {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* --- DISPLAY DIGITAL DE PRESSÃO --- */
+.display-wrapper {
+  background: #0a0a0a;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 1.5rem 1rem;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.8),
+    0 0 1px #000;
+}
+
+.display-label {
+  font-family: var(--fonte-digital);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #444;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.display-valor {
+  font-family: var(--fonte-digital);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #555;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.display-unidade {
+  font-size: 0.45em;
+  font-weight: 400;
+  color: #444;
+  vertical-align: middle;
+}
+
+/* Estado ONLINE — efeito glow */
+.display-valor.online {
+  color: var(--cor-primaria);
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.8),
+    0 0 20px rgba(0, 229, 255, 0.5),
+    0 0 40px rgba(0, 229, 255, 0.3);
+}
+
+/* Estado OFFLINE */
+.display-valor.offline {
+  color: var(--cor-alerta);
+  text-shadow:
+    0 0 10px rgba(255, 61, 61, 0.6),
+    0 0 20px rgba(255, 61, 61, 0.3);
+}
+
+/* Estado de carregamento */
+.display-valor.carregando {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+/* --- SPINNER --- */
+.spinner-industrial {
+  color: var(--cor-primaria);
+}
+
+.spinner-texto {
+  font-family: var(--fonte-digital);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--cor-primaria);
+  animation: piscar-texto 1s infinite;
+}
+
+@keyframes piscar-texto {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* --- BARRA DE PROGRESSO --- */
+.barra-label {
+  font-family: var(--fonte-digital);
+  font-size: 0.55rem;
+  color: #444;
+  letter-spacing: 0.05em;
+}
+
+.barra-progresso {
+  background-color: #0a0a0a;
+  border: 1px solid #222;
+  border-radius: 3px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.barra-normal {
+  background-color: var(--cor-normal);
+  box-shadow: 0 0 8px rgba(0, 230, 118, 0.5);
+  transition: width 0.6s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.barra-critica {
+  background-color: var(--cor-alerta);
+  box-shadow: 0 0 8px rgba(255, 61, 61, 0.6);
+  animation: pulsar-critico 0.8s infinite alternate;
+  transition: width 0.6s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes pulsar-critico {
+  from { box-shadow: 0 0 5px rgba(255, 61, 61, 0.5); }
+  to   { box-shadow: 0 0 18px rgba(255, 61, 61, 0.9); }
+}
+
+/* --- GRID DE INFORMAÇÕES --- */
+.info-grid {
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 1rem;
+}
+
+.info-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: #444;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.info-valor {
+  font-family: var(--fonte-digital);
+  font-size: 0.75rem;
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+/* --- BOTÃO DE SINCRONIZAÇÃO --- */
+.btn-sincronizar {
+  font-family: var(--fonte-digital);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cor-primaria);
+  background-color: transparent;
+  border: 1px solid var(--cor-primaria);
+  border-radius: 4px;
+  padding: 0.6rem 2rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-sincronizar:hover:not(:disabled) {
+  background-color: var(--cor-primaria);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+.btn-sincronizar:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-sincronizar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #333;
+  color: #333;
+}
+
+/* --- ALERTA DE ERRO (DISJUNTOR) --- */
+.alert-erro {
+  background-color: rgba(255, 61, 61, 0.08);
+  border: 1px solid var(--cor-alerta);
+  border-left: 4px solid var(--cor-alerta);
+  color: #ff8a80;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(255, 61, 61, 0.15);
+}
+
+.alert-erro strong {
+  color: var(--cor-alerta);
+  font-family: var(--fonte-digital);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.alert-erro hr {
+  border-color: rgba(255, 61, 61, 0.2);
+}
+
+/* --- RODAPÉ --- */
+.rodape {
+  background-color: var(--bg-header);
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.7rem;
+  color: #333;
+  letter-spacing: 0.05em;
+}
